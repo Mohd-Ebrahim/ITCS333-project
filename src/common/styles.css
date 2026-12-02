@@ -1,0 +1,659 @@
+/* Global CSS Styles + Tailwind Styles */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9)
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.25s ease-out forwards
+}
+
+.animate-fadeOut {
+    animation: fadeOut 0.25s ease-in forwards
+}
+
+.animate-scaleIn {
+    animation: scaleIn 0.35s cubic-bezier(.2, .8, .2, 1) forwards
+}
+
+.animate-slideIn {
+    animation: slideIn 0.8s ease-out forwards
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out 0.2s both
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-primary: var(--primary);
+    --color-primaryg: var(--primaryg);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-error: var(--destructive);
+    --color-error-foreground: var(--destructive-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --radius-sm: calc(var(--radius) - 2px);
+    --radius-md: var(--radius);
+    --radius-lg: calc(var(--radius) + 2px);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+    --radius: 0.5rem;
+
+    /* Light mode - Professional Educational Theme */
+    --background: oklch(0.98 0.005 240);
+    /* Soft cool gray background */
+    --foreground: oklch(0.20 0.02 240);
+    /* Dark blue-gray text matching primary */
+
+    /* Card & Surfaces */
+    --card: oklch(1 0 0);
+    /* Pure white cards for contrast */
+    --card-foreground: oklch(0.20 0.02 240);
+
+    /* Primary - Deep Navy Blue (Admin/Teacher) - Professional and trustworthy */
+    --primary: oklch(28.415% 0.05697 263.664);
+    --primary-foreground: oklch(0.99 0 0);
+    --primary-gradient: linear-gradient(135deg, oklch(28.415% 0.05697 263.664) 0%, oklch(50.317% 0.06613 258.875) 100%);
+
+    /* Secondary - Slate Teal (Student) - Calm and balanced */
+    --secondary: oklch(46.011% 0.02214 200.712);
+    --secondary-foreground: oklch(0.99 0 0);
+
+    /* Success - Teal Green (harmonizes with secondary) */
+    --success: oklch(0.58 0.12 165);
+    /* Cool teal green */
+    --success-foreground: oklch(0.99 0 0);
+
+    /* Warning - Warm Gold (complements navy) */
+    --warning: oklch(61.253% 0.17435 37.99);
+    /* Muted gold/amber */
+    --warning-foreground: oklch(0.18 0.02 240);
+
+    /* Destructive - Muted Coral Red (softer, professional) */
+    --destructive: oklch(0.56 0.18 25);
+    /* Coral red */
+    --destructive-foreground: oklch(0.99 0 0);
+
+    /* Info - Soft Sky Blue (complements navy/teal) */
+    --info: oklch(0.65 0.10 235);
+    /* Light sky blue */
+    --info-foreground: oklch(0.99 0 0);
+
+    /* Accent - Warm Peach (soft contrast to cool palette) */
+    --accent: oklch(0.68 0.12 45);
+    /* Warm peach/salmon */
+    --accent-foreground: oklch(0.18 0.02 240);
+
+    /* Muted/Subtle - Cool gray tones */
+    --muted: oklch(0.95 0.008 240);
+    /* Very light cool gray */
+    --muted-foreground: oklch(0.52 0.015 240);
+    /* Medium cool gray */
+
+    /* Borders & Inputs - Subtle cool gray */
+    --border: oklch(0.88 0.01 240);
+    /* Soft border */
+    --input: oklch(0.97 0.006 240);
+    /* Light input background */
+}
+
+.dark {
+    /* Dark mode - Deep navy inspired by primary color */
+    --background: oklch(0.18 0.02 240);
+    /* Deep navy-gray background */
+    --foreground: oklch(0.94 0.01 240);
+    /* Soft cool white text */
+
+    /* Card & Surfaces - Elevated navy layers */
+    --card: oklch(50.563% 0.02342 239.136 / 0.197);
+    /* Lighter navy card */
+    --card-foreground: oklch(0.94 0.01 240);
+
+    /* Primary - Bright Sky Blue (brighter version for dark mode visibility) */
+    --primary: oklch(86.449% 0.06639 263.334);
+    --primary-gradient: linear-gradient(135deg, oklch(80% 0.10 220) 0%, oklch(60% 0.15 230) 100%);
+    /* Lighter blue that maintains brand */
+    --primary-foreground: oklch(0 0 0);
+    /* Dark navy text */
+
+    /* Secondary - Vibrant Purple */
+    --secondary: rgb(238, 255, 255);
+    --secondary-foreground: oklch(0% 0 0);
+
+    /* Success - Bright Teal Green */
+    --success: oklch(0.70 0.14 165);
+    /* Luminous teal green */
+    --success-foreground: oklch(0.12 0.02 165);
+
+    /* Warning - Bright Gold */
+    --warning: oklch(0.78 0.16 75);
+    /* Warm gold */
+    --warning-foreground: oklch(87.149% 0.12671 81.35);
+
+    /* Destructive - Bright Coral */
+    --destructive: oklch(0.68 0.20 25);
+    /* Bright coral red */
+    --destructive-foreground: oklch(0.99 0 0);
+
+    /* Info - Bright Sky Blue */
+    --info: oklch(0.72 0.12 235);
+    /* Luminous sky blue */
+    --info-foreground: oklch(0.12 0.02 235);
+
+    /* Accent - Warm Peach (glowing) */
+    --accent: oklch(0.75 0.14 45);
+    /* Bright peach */
+    --accent-foreground: oklch(0.18 0.02 240);
+
+    /* Muted - Subtle navy tones */
+    --muted: oklch(0.26 0.02 240);
+    /* Muted navy */
+    --muted-foreground: oklch(0.65 0.015 240);
+    /* Medium gray-blue */
+
+    /* Borders & Inputs - Visible in dark mode */
+    --border: oklch(0.34 0.02 240);
+    /* Visible borders */
+    --input: oklch(0.20 0.02 240);
+    /* Input fields */
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased font-sans leading-relaxed;
+        overflow-x: hidden;
+        /* Prevent horizontal scroll on body */
+        max-width: 100vw;
+        /* Ensure body doesn't exceed viewport width */
+        margin: 0;
+        padding: 0;
+    }
+
+
+
+    h1 {
+        @apply text-4xl md:text-5xl font-bold leading-tight tracking-tight text-foreground mb-8 scroll-m-20;
+    }
+
+    h2 {
+        @apply text-3xl md:text-4xl font-bold leading-tight tracking-tight text-foreground mb-6 scroll-m-20;
+    }
+
+    h3 {
+        @apply text-2xl md:text-3xl font-bold leading-snug text-foreground mb-5 scroll-m-20;
+    }
+
+    h4 {
+        @apply text-xl md:text-2xl font-semibold leading-snug text-foreground mb-4 scroll-m-20;
+    }
+
+    h5 {
+        @apply text-lg md:text-xl font-semibold leading-normal text-foreground mb-3 scroll-m-20;
+    }
+
+    h6 {
+        @apply text-base md:text-base font-medium leading-normal text-foreground mb-2 scroll-m-20;
+    }
+
+    /* Enhanced Text Elements */
+    p {
+        @apply text-base md:text-lg leading-relaxed text-foreground m-1 max-w-prose;
+    }
+
+
+    a {
+        @apply text-primary hover:text-primary/80 underline-offset-4 hover:underline transition-all duration-200 font-medium;
+    }
+
+    a:focus {
+        @apply outline-none ring-2 ring-primary ring-offset-2 rounded-sm;
+    }
+
+    /* Enhanced Lists */
+    ul,
+    ol {
+        @apply mb-6 ml-6 space-y-2;
+    }
+
+    ul {
+        @apply list-disc;
+    }
+
+    ol {
+        @apply list-decimal;
+    }
+
+    li {
+        @apply leading-relaxed text-foreground;
+    }
+
+    li::marker {
+        @apply text-primary;
+    }
+
+    /* Professional Blockquotes */
+    blockquote {
+        @apply border-l-4 border-primary pl-6 py-4 italic text-lg text-muted-foreground mb-6 bg-muted/30 rounded-r-lg;
+    }
+
+    blockquote cite {
+        @apply not-italic text-sm font-medium text-foreground mt-2 block;
+    }
+
+    /* Modern Code Styling */
+    code {
+        @apply bg-muted px-2 py-1 rounded-md text-sm font-mono text-foreground border;
+    }
+
+    /* Professional Form Elements */
+    legend {
+        @apply text-xl font-bold text-foreground mb-4 pb-2 border-b-2 border-primary;
+    }
+
+    fieldset {
+        @apply border-2 border-border rounded-xl p-6 mb-6 bg-card/50;
+    }
+
+    label {
+        @apply block text-sm font-semibold text-foreground mb-2 cursor-pointer;
+    }
+
+    /* Enhanced Form Inputs */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"],
+    input[type="tel"],
+    input[type="search"],
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"] {
+        @apply w-full px-4 py-3 border-none bg-input rounded-lg text-foreground placeholder:text-muted-foreground text-base duration-100;
+        outline: var(--border) solid 1px;
+        transition: outline-color 200ms ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus,
+    input[type="url"]:focus,
+    input[type="tel"]:focus,
+    input[type="search"]:focus,
+    input[type="date"]:focus,
+    input[type="time"]:focus,
+    input[type="datetime-local"]:focus {
+        outline: var(--primary) solid 2px;
+    }
+
+    textarea {
+        @apply w-full px-4 py-3 bg-input border-0 rounded-lg text-foreground placeholder:text-muted-foreground text-base leading-relaxed resize-y min-h-[120px] outline-none shadow-sm;
+        transition: none;
+        outline: var(--border) solid 1px;
+        transition: outline-color 200ms ease;
+    }
+
+    textarea:focus {
+        outline: var(--primary) solid 2px
+    }
+
+    select {
+        @apply w-full px-4 py-3 bg-input border-0 rounded-lg text-foreground outline-none shadow-sm cursor-pointer;
+        transition: none;
+    }
+
+    select:focus {
+        outline: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Professional Tables */
+    .table-container {
+        @apply w-full overflow-x-auto mb-8;
+        max-width: 100%;
+    }
+
+    table {
+        @apply w-full border-collapse rounded-lg overflow-hidden mb-8;
+        min-width: 600px;
+        /* Minimum width for readability */
+    }
+
+    thead {
+        @apply bg-primary text-primary-foreground;
+    }
+
+    th {
+        @apply px-6 py-4 text-left text-sm font-bold uppercase tracking-wide border-b border-border/20;
+    }
+
+    td {
+        @apply px-6 py-4 text-base text-foreground border-b border-border/30;
+    }
+
+    tbody tr {
+        @apply transition-colors duration-150;
+    }
+
+    tbody tr:hover {
+        @apply bg-muted/50;
+    }
+
+    tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    /* Enhanced Table Variants */
+    .table-striped tbody tr:nth-child(even) {
+        @apply bg-muted/20;
+    }
+
+    .table-bordered {
+        @apply border-2 border-border;
+    }
+
+    .table-bordered th,
+    .table-bordered td {
+        @apply border border-border;
+    }
+
+    /* Interactive Elements */
+    button {
+        @apply cursor-pointer transition-all duration-200 focus:outline-none rounded-md border p-1 text-center;
+        outline: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    button:active {
+        @apply border-primary;
+        transition: all 100ms ease-in-out;
+    }
+
+
+    button:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    /* Modern HR */
+    hr {
+        @apply border-0 h-px bg-linear-to-r from-transparent via-border to-transparent my-8;
+    }
+
+    /* Enhanced Focus States */
+    *:focus-visible:not(input):not(textarea):not(select) {
+        @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+    }
+
+    /* Smooth Scrolling */
+    html {
+        @apply scroll-smooth;
+    }
+
+    /* Selection Styling */
+    ::selection {
+        @apply bg-primary/20 text-primary;
+    }
+
+    /* Print Styles */
+    @media print {
+        * {
+            @apply text-black bg-white;
+        }
+
+        a {
+            @apply text-black no-underline;
+        }
+    }
+}
+
+@layer utilities {
+    .bg-primary-gradient {
+        background-image: var(--primary-gradient);
+    }
+
+    /* Overflow Control Utilities */
+    .overflow-wrap {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+    }
+
+    .no-horizontal-scroll {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    .responsive-text {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+        max-width: 100%;
+    }
+}
+
+/* Component Base Styles */
+@layer components {
+
+    .btn-primary-gradient {
+        @apply text-primary-foreground shadow-sm focus:ring-2 focus:ring-offset-2;
+        background-image: var(--primary-gradient);
+    }
+
+    /* Card Component */
+    .card {
+        @apply bg-card text-card-foreground rounded-lg border border-border shadow-sm;
+    }
+
+    /* Button Base */
+    .btn {
+        @apply inline-flex items-center justify-center px-4 py-2.5 rounded-md font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    /* Button Variants */
+    .btn-primary {
+        @apply bg-primary text-primary-foreground hover:opacity-90 focus:ring-primary shadow-sm;
+    }
+
+    .btn-secondary {
+        @apply bg-secondary text-secondary-foreground hover:opacity-90 focus:ring-secondary shadow-sm;
+    }
+
+    .btn-success {
+        @apply bg-success text-success-foreground hover:opacity-90 focus:ring-success shadow-sm;
+    }
+
+    .btn-warning {
+        @apply bg-warning text-warning-foreground hover:opacity-90 focus:ring-warning shadow-sm;
+    }
+
+    .btn-destructive {
+        @apply bg-destructive text-destructive-foreground hover:opacity-90 focus:ring-destructive shadow-sm;
+    }
+
+    .btn-error {
+        @apply bg-error text-error-foreground hover:opacity-90 focus:ring-error shadow-sm;
+    }
+
+    .btn-info {
+        @apply bg-info text-info-foreground hover:opacity-90 focus:ring-info shadow-sm;
+    }
+
+
+    .btn-ghost {
+        @apply bg-transparent text-foreground hover:bg-muted focus:ring-primary;
+    }
+
+    /* Button Sizes */
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .btn-lg {
+        @apply px-6 py-3 text-base;
+    }
+
+    /* Form Inputs */
+    .input {
+        @apply w-full px-3.5 py-2.5 bg-input border border-border rounded-md text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .input-error {
+        @apply border-destructive focus:ring-destructive;
+    }
+
+    /* Select Dropdown */
+    select.input {
+        @apply pr-10 bg-input appearance-none cursor-pointer;
+    }
+
+    /* Textarea */
+    textarea.input {
+        @apply resize-y min-h-[100px];
+    }
+
+    /* Label */
+    .label {
+        @apply block text-sm font-medium text-foreground mb-1.5;
+    }
+
+    /* Badge Component */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border;
+    }
+
+    .badge-primary {
+        @apply bg-primary/10 text-primary border-primary/20;
+    }
+
+    .badge-secondary {
+        @apply bg-secondary/10 text-secondary border-secondary/20;
+    }
+
+    .badge-success {
+        @apply bg-success/10 text-success border-success/20;
+    }
+
+    .badge-warning {
+        @apply bg-warning/15 text-warning-foreground border-warning/25;
+    }
+
+    .badge-destructive {
+        @apply bg-destructive/10 text-destructive border-destructive/20;
+    }
+
+    .badge-error {
+        @apply bg-error/10 text-error border-error/20;
+    }
+
+    .badge-info {
+        @apply bg-info/10 text-info border-info/20;
+    }
+
+    /* Alert Component */
+    .alert {
+        @apply p-4 rounded-lg border flex items-start gap-3;
+    }
+
+    .alert-success {
+        @apply bg-success/10 border-success/20 text-success;
+    }
+
+    .alert-warning {
+        @apply bg-warning/10 border-warning/20 text-warning-foreground;
+    }
+
+    .alert-destructive {
+        @apply bg-destructive/10 border-destructive/20 text-destructive;
+    }
+
+    .alert-error {
+        @apply bg-error/10 border-error/20 text-error;
+    }
+
+    .alert-info {
+        @apply bg-info/10 border-info/20 text-info;
+    }
+}

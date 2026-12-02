@@ -1,0 +1,303 @@
+<!--
+  Requirement: Create the Dedicated Page for a Single Resource
+
+  Instructions:
+  This page displays the details for one resource and allows for discussion.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Details</title>
+    <script>
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+    <link rel="stylesheet" href="/src/common/styles.css">
+    <script src="/src/resources/details.js" type="module" defer></script>
+</head>
+
+<body class="min-h-screen bg-background">
+    <!-- Modal Overlay (hidden by default) -->
+    <div id="comment-modal-overlay"
+        class="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 hidden transition-opacity duration-300 md:hidden">
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-12">
+        <!-- Back Navigation -->
+        <div class="mb-6 mt-0">
+            <a href="list.html"
+                class="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors duration-200 group">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 group-hover:-translate-x-1 transition-transform duration-200" viewBox="0 0 20 20"
+                    fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+                        clip-rule="evenodd" />
+                </svg>
+                Back to Resources
+            </a>
+        </div>
+
+        <header class="mb-10">
+            <div class="flex items-center justify-between gap-4 mb-4">
+                <h1 id="resource-title" class="text-4xl md:text-5xl font-bold text-foreground">Chapter 1 Notes</h1>
+                <span id="availability"
+                    class="mb-4 px-4 py-2 bg-success/10 text-success rounded-full text-sm font-semibold border border-success/20">
+                    Available
+                </span>
+            </div>
+            <div id="resource-stats" class="flex items-center gap-4 text-sm text-muted-foreground">
+                <span class="flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <span id="post-date"> Posted: Oct 15, 2025 </span>
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z" />
+                        <path
+                            d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z" />
+                    </svg>
+                    <span id="comments-count"> 2 Comments </span>
+                </span>
+            </div>
+        </header>
+
+        <main id="resource-info-container" class="space-y-8">
+            <!-- Section 1: Resource Information -->
+            <article class="bg-card border-2 border-primary/20 rounded-2xl p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row items-start gap-4 mb-3 md:mb-6">
+                    <div class="p-3 bg-primary/10 rounded-xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary" viewBox="0 0 20 20"
+                            fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-foreground mb-2">Resource Description</h3>
+                        <p id="resource-description" class="text-muted-foreground leading-relaxed">
+                            Comprehensive introduction to the fundamental concepts of algorithm analysis and design.
+                            This resource covers Big-O notation, time complexity analysis, and provides practical
+                            examples
+                            of common algorithmic patterns. Essential reading for understanding computational efficiency
+                            and preparing for advanced algorithm topics.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-border">
+                    <div class="flex items-center gap-3">
+                        <a id="resource-link" href="https://example.com" target="_blank"
+                            class="flex-1 inline-flex items-center justify-center gap-3 px-6 py-3.5 bg-primary text-primary-foreground rounded-xl font-bold shadow-lg hover:bg-primary/90  transition-all duration-200 group">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                                fill="currentColor">
+                                <path
+                                    d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
+                                <path
+                                    d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
+                            </svg>
+                            <span class="hidden sm:inline">Access Resource Material</span>
+                            <span class="sm:hidden">Access</span>
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                class="h-4 w-4 group-hover:translate-x-1 transition-transform duration-200"
+                                viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <button id="share-resource-btn"
+                            class="px-4 py-4 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl font-bold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"
+                            title="Share Resource">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                                fill="currentColor">
+                                <path
+                                    d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Section 2: Discussion Forum -->
+            <section id="discussion-forum" class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-3xl font-bold text-foreground flex items-end gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue" viewBox="0 0 20 20"
+                            fill="currentColor">
+                            <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z" />
+                            <path
+                                d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z" />
+                        </svg>
+                        Discussion
+                    </h2>
+                    <span class="text-sm text-muted-foreground mb-5">2 comments</span>
+                </div>
+
+                <!-- Subsection 2.1: Existing Comments -->
+                <div id="comment-list" class="space-y-4">
+                    <!-- Example Comment 1 -->
+                    <article
+                        class="bg-card border border-border/50 rounded-xl p-6 hover:border-info/30 hover:shadow-md transition-all duration-200">
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 p-3 bg-info/10 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-info" viewBox="0 0 20 20"
+                                    fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="ml-0  text-foreground leading-relaxed mb-3">
+                                    This was very helpful, thanks! The examples really clarified the concepts for me.
+                                    Looking forward to more resources like this.
+                                </p>
+                                <footer class="ml-0  flex items-center gap-4 text-sm justify-between">
+                                    <span class="font-semibold text-accent">Jane Doe</span>
+                                    <span class="text-muted-foreground text-xs">2 days ago</span>
+                                </footer>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- Example Comment 2 -->
+                    <article
+                        class="bg-card border border-border/50 rounded-xl p-6 hover:border-info/30 hover:shadow-md transition-all duration-200">
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 p-3 bg-info/10 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-info" viewBox="0 0 20 20"
+                                    fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="ml-0 text-foreground leading-relaxed mb-3">
+                                    Great resource! Could you also provide some practice problems related to this topic?
+                                </p>
+                                <footer class="ml-0 flex items-center justify-between gap-4 text-sm">
+                                    <span class="font-semibold text-accent">Taha Aljamri</span>
+                                    <span class="text-muted-foreground text-xs">1 week ago</span>
+                                </footer>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Mobile FAB (Floating Action Button) -->
+                <button id="show-comment-btn-mobile"
+                    class="md:hidden fixed bottom-2 right-4 z-30 w-14 h-14 bg-secondary/50  text-secondary-foreground rounded-full shadow-2xl hover:shadow-3xl hover:scale-110 hover:bg-secondary/90 transition-all duration-300 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M18 13V5a2 2 0 00-2-2H4a2 2 0 00-2 2v8a2 2 0 002 2h3l3 3 3-3h3a2 2 0 002-2zM5 7a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1zm1 3a1 1 0 100 2h3a1 1 0 100-2H6z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </button>
+
+                <!-- Subsection 2.2: Add a Comment Form -->
+                <!-- Single Form Element - Mobile Modal Version (hidden by default) -->
+                <div id="comment-modal" class="hidden fixed inset-0 z-50 overflow-y-auto md:hidden mb-1">
+                    <div class="flex min-h-full items-end sm:items-center justify-center p-0 sm:p-4">
+                        <div class="bg-card rounded-t-3xl sm:rounded-3xl shadow-2xl w-full max-w-2xl border-t-2 sm:border-2 border-primary/20 transform transition-all duration-300 translate-y-full opacity-0"
+                            id="comment-modal-content">
+                            <!-- Modal Header -->
+                            <div
+                                class="flex items-center justify-between px-5 sm:px-6 py-4 border-b-2 border-border bg-transparent">
+                                <h2
+                                    class="text-lg sm:text-xl font-bold text-foreground flex justify-center items-center gap-2 mb-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-secondary"
+                                        viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M18 13V5a2 2 0 00-2-2H4a2 2 0 00-2 2v8a2 2 0 002 2h3l3 3 3-3h3a2 2 0 002-2zM5 7a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1zm1 3a1 1 0 100 2h3a1 1 0 100-2H6z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                    Leave a Comment
+                                </h2>
+                                <button id="close-comment-modal-btn"
+                                    class="text-muted-foreground hover:text-destructive transition-all duration-200 p-1.5 rounded-lg hover:bg-destructive/10">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Modal Body (Mobile Wrapper) -->
+                            <div class="px-5 sm:px-6 py-5 max-h-[70vh] overflow-y-auto md:hidden">
+                                <!-- Form will be moved here via JS on mobile -->
+                                <div id="comment-form-mobile-wrapper"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Form Element - Desktop Version (Always Visible on Desktop) -->
+                <form action="#" id="comment-form" class="relative bg-card  md:border border-border/60 rounded-2xl md:shadow-xl hover:shadow-2xl backdrop-blur-sm transition-all duration-300
+                           md:block md:p-8 md:space-y-0
+                           hidden">
+                    <fieldset class="border-0 p-0 bg-card space-y-4 md:space-y-6"
+                        style="background-color: transparent;">
+                        <legend
+                            class="md:text-2xl text-base font-semibold text-foreground/90 tracking-tight md:mb-6 mb-0 sr-only md:not-sr-only">
+                            Leave a Comment
+                        </legend>
+
+                        <div class="space-y-2">
+                            <label for="new-comment"
+                                class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide md:tracking-widest md:text-muted-foreground/80">
+                                Your Comment <span class="text-destructive">*</span>
+                            </label>
+                            <textarea id="new-comment" name="new-comment" required rows="5"
+                                placeholder="Share your thoughts, questions, or feedback..." class="w-full px-3 md:px-4 py-2.5 md:py-3.5 
+                                       bg-background md:bg-background/60 md:hover:bg-background/70 
+                                       border border-border md:border-border/60 
+                                       rounded-lg md:rounded-xl 
+                                       text-sm md:text-base text-foreground md:text-foreground/90 
+                                       placeholder:text-muted-foreground md:placeholder:text-muted-foreground/70 
+                                       outline-none ring-0 focus:ring-2 focus:ring-secondary md:focus:ring-primary/40 md:focus:border-primary/40 
+                                       resize-y min-h-[120px] md:min-h-[140px]"></textarea>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <button type="submit"
+                                class="w-full md:w-auto px-4 md:px-6 py-2.5 md:py-3.5 rounded-lg md:rounded-xl font-semibold 
+                                       bg-secondary text-secondary-foreground 
+                                       shadow-lg md:shadow-foreground/10 
+                                       hover:shadow-xl md:hover:-translate-y-0.4 hover:scale-105 md:hover:scale-100
+                                       active:translate-y-0 active:scale-[0.99] 
+                                       transition-all duration-200 
+                                       focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25 md:focus-visible:ring-secondary/25">
+                                Post Comment
+                            </button>
+
+                            <button type="button" id="cancel-comment-btn"
+                                class="md:hidden w-full px-4 py-2.5 bg-muted text-foreground rounded-lg font-semibold hover:bg-muted/70 transition-all duration-200">
+                                Cancel
+                            </button>
+
+                            <span
+                                class="text-xs md:text-sm text-center md:text-left text-muted-foreground md:text-muted-foreground/80">
+                                *Your comment will be visible to all students
+                            </span>
+                        </div>
+                    </fieldset>
+                </form>
+
+            </section>
+        </main>
+    </div>
+
+</body>
+
+</html>
